@@ -1,0 +1,166 @@
+.create-account-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    background: #f3f6fb;
+}
+
+.create-account-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.create-account-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e8f0fe;
+    color: #2563eb;
+}
+
+.create-account-icon svg {
+    font-size: 30px;
+}
+
+.create-account-card h2 {
+    text-align: center;
+    font-size: 25px;
+    color: #1e293b;
+    margin: 0 0 10px;
+}
+
+.create-account-subtitle {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.create-account-card form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin: 18px 0 9px;
+}
+
+.account-input-wrapper {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.account-input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.account-input-icon {
+    color: #64748b;
+    font-size: 21px !important;
+    flex-shrink: 0;
+}
+
+.account-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: #1e293b;
+}
+
+.account-input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.password-toggle:hover {
+    color: #2563eb;
+}
+
+.password-hint {
+    font-size: 12px;
+    color: #64748b;
+    margin: 8px 0 20px;
+}
+
+.create-account-btn {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.create-account-btn:hover {
+    background: #1d4ed8;
+}
+
+.account-login-link {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.account-login-link a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.account-login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+    .create-account-card {
+        padding: 25px 20px;
+    }
+
+    .create-account-card h2 {
+        font-size: 22px;
+    }
+
+    .create-account-page {
+        align-items: center;
+        padding: 18px 12px;
+    }
+}

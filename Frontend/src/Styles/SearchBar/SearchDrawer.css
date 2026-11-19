@@ -1,0 +1,294 @@
+/* Main Search Container */
+.search-container {
+    position: relative;
+    width: 320px;
+}
+
+/* Input Wrapper */
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Search Input */
+.search-input {
+    width: 100%;
+    height: 42px;
+
+    padding: 0 42px 0 15px;
+
+    border: 1px solid #d0d5db;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 14px;
+    color: #222;
+
+    background-color: #f8f9fa;
+
+    box-sizing: border-box;
+
+    transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+    color: #777;
+}
+
+.search-input:focus {
+    background-color: #fff;
+    border-color: #0a66c2;
+    box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.1);
+}
+
+
+/* Clear Button */
+.search-clear {
+    position: absolute;
+
+    right: 8px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: #666;
+
+    cursor: pointer;
+}
+
+.search-clear:hover {
+    background: #e9ecef;
+    color: #222;
+}
+
+
+/* =========================
+   SEARCH DRAWER
+========================= */
+
+.search-drawer {
+    position: absolute;
+
+    top: calc(100% + 6px);
+    left: 0;
+
+    width: 100%;
+
+    max-height: 420px;
+
+    overflow-y: auto;
+
+    background: #fff;
+
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    z-index: 9999;
+
+    box-sizing: border-box;
+}
+
+
+/* Scrollbar */
+.search-drawer::-webkit-scrollbar {
+    width: 5px;
+}
+
+.search-drawer::-webkit-scrollbar-thumb {
+    background: #c7c7c7;
+    border-radius: 10px;
+}
+
+
+/* Results Container */
+.search-results {
+    width: 100%;
+}
+
+
+/* =========================
+   USER
+========================= */
+
+.search-user {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 11px 14px;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.search-user:hover {
+    background-color: #f5f7f9;
+}
+
+
+/* Profile Image */
+.search-user-image {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 1px solid #e0e0e0;
+}
+
+
+/* User Information */
+.search-user-info {
+    display: flex;
+
+    flex-direction: column;
+
+    min-width: 0;
+
+    flex: 1;
+}
+
+
+/* Username */
+.search-user-name {
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #222;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* Headline */
+.search-user-headline {
+    margin-top: 3px;
+
+    font-size: 13px;
+
+    color: #666;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   NO USERS
+========================= */
+
+.no-users {
+    padding: 30px 15px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+.no-users p {
+    margin: 0;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .search-container {
+        width: 260px;
+    }
+
+    .search-input {
+        height: 40px;
+    }
+
+    .search-user {
+        padding: 10px 12px;
+    }
+
+    .search-user-image {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .search-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .search-input {
+        height: 40px;
+        font-size: 13px;
+        border-radius: 7px;
+    }
+
+    .search-drawer {
+        width: 100%;
+        max-height: 350px;
+        border-radius: 8px;
+    }
+
+    .search-user {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .search-user-image {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
+    .search-user-name {
+        font-size: 14px;
+    }
+
+    .search-user-headline {
+        font-size: 12px;
+    }
+
+}

@@ -1,0 +1,94 @@
+.follow-btn {
+    width: 100%;
+    max-width: 120px;
+    min-width: 80px;
+    padding: 8px 18px;
+    border: 1px solid #0a66c2;
+    border-radius: 20px;
+    background-color: #0a66c2;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover */
+.follow-btn:hover {
+    background-color: #004182;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .follow-btn {
+        max-width: 100px;
+        padding: 7px 14px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .follow-btn {
+        max-width: 85px;
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+.following-btn {
+    width: 100%;
+    max-width: 120px;
+    min-width: 80px;
+    padding: 8px 18px;
+
+    border: 1px solid #d0d7de;
+    border-radius: 20px;
+
+    background-color: #ffffff;
+    color: #444;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: default;
+    transition: all 0.2s ease;
+
+    box-sizing: border-box;
+}
+
+/* Check icon */
+
+
+/* Hover effect */
+.following-btn:hover {
+    border-color: #b0b8c0;
+    background-color: #f8f9fa;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .following-btn {
+        min-width: 95px;
+        height: 36px;
+        padding: 0 13px;
+        font-size: 13px;
+    }
+
+
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .following-btn {
+        min-width: 85px;
+        height: 33px;
+        padding: 0 10px;
+        gap: 5px;
+        border-radius: 17px;
+        font-size: 12px;
+    }
+
+
+}

@@ -1,0 +1,198 @@
+.user-posts-container {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.user-posts-heading {
+    font-size: 22px;
+    font-weight: 700;
+    color: #191919;
+    margin: 0 0 18px;
+}
+
+/* Carousel layout */
+.post-carousel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Current post */
+.user-post-card {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    animation: postFadeIn 0.25s ease;
+}
+
+@keyframes postFadeIn {
+    from {
+        opacity: 0.6;
+        transform: translateX(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Post counter */
+.post-counter {
+    color: #777;
+    font-size: 12px;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+/* Navigation buttons */
+.post-carousel-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: background 0.2s, color 0.2s;
+}
+
+.post-carousel-btn svg {
+    font-size: 27px;
+}
+
+.post-carousel-btn:hover {
+    background: #0a66c2;
+    color: #fff;
+    border-color: #0a66c2;
+}
+
+/* Caption */
+.user-post-caption {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #292929;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Media grid */
+.user-post-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.user-post-media-item {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.user-post-media-item:only-child {
+    grid-column: 1 / -1;
+}
+
+.user-post-image,
+.user-post-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+/* Footer */
+.user-post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 14px;
+    margin-top: 12px;
+    border-top: 1px solid #eee;
+    color: #666;
+    font-size: 14px;
+}
+
+.user-post-like {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #0a66c2;
+}
+
+.user-post-like svg {
+    font-size: 20px;
+}
+
+.user-post-comment {
+    overflow-wrap: anywhere;
+}
+
+.user-posts-empty {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .user-posts-heading {
+        font-size: 20px;
+    }
+
+    .post-carousel {
+        gap: 5px;
+    }
+
+    .post-carousel-btn {
+        width: 32px;
+        height: 32px;
+    }
+
+    .post-carousel-btn svg {
+        font-size: 23px;
+    }
+
+    .user-post-card {
+        padding: 12px;
+        border-radius: 9px;
+    }
+
+    .user-post-caption {
+        font-size: 14px;
+    }
+
+    .user-post-media {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .user-post-image,
+    .user-post-video {
+        max-height: 350px;
+    }
+
+    .user-post-footer {
+        font-size: 12px;
+    }
+}

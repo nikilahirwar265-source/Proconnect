@@ -1,0 +1,235 @@
+/* =========================
+   SEARCH PAGE
+========================= */
+
+.search-page {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px 15px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   SEARCH INPUT
+========================= */
+
+.search-box {
+    width: 100%;
+    max-width: 450px;
+
+    margin: 0 auto;
+}
+
+.search-box input {
+    width: 100%;
+    height: 44px;
+
+    padding: 0 16px;
+
+    border: 1px solid #d0d5db;
+    border-radius: 8px;
+
+    outline: none;
+
+    font-size: 15px;
+
+    background: #fff;
+
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+.search-box input::placeholder {
+    color: #777;
+}
+
+.search-box input:focus {
+    border-color: #0a66c2;
+
+    box-shadow: 0 0 0 3px rgba(10, 102, 194, 0.1);
+}
+
+
+/* =========================
+   USER LIST
+========================= */
+
+.search-users {
+    width: 100%;
+    max-width: 450px;
+
+    margin-top: 12px;
+
+    background: #fff;
+
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   USER CARD
+========================= */
+
+.search-user-card {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 12px 14px;
+
+    box-sizing: border-box;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.search-user-card:hover {
+    background: #f5f7f9;
+}
+
+
+/* =========================
+   PROFILE IMAGE
+========================= */
+
+.search-user-image {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 1px solid #e0e0e0;
+}
+
+
+/* =========================
+   USER INFORMATION
+========================= */
+
+.search-user-info {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+}
+
+.search-username {
+    font-size: 15px;
+
+    font-weight: 600;
+
+    color: #222;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.search-headline {
+    margin-top: 3px;
+
+    font-size: 13px;
+
+    color: #666;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =========================
+   NOT FOUND
+========================= */
+
+.search-not-found {
+    width: 100%;
+    max-width: 450px;
+
+    margin-top: 12px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 14px;
+
+    background: #fff;
+
+    border: 1px solid #e1e4e8;
+    border-radius: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   <= 450px
+========================= */
+
+@media (max-width: 450px) {
+
+    .search-page {
+        padding: 15px 10px;
+    }
+
+    .search-box,
+    .search-users,
+    .search-not-found {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .search-box input {
+        height: 42px;
+
+        font-size: 14px;
+    }
+
+    .search-user-card {
+        padding: 10px 12px;
+    }
+
+    .search-user-image {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+
+    .search-username {
+        font-size: 14px;
+    }
+
+    .search-headline {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,259 @@
+.education-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    opacity: 0.5;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #d0d0d0;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+
+/* Scrollbar */
+
+.MuiDialogContent-root {
+    scrollbar-width: thin;
+    scrollbar-color: #bdbdbd transparent;
+}
+
+.MuiDialogContent-root::-webkit-scrollbar {
+    width: 7px;
+}
+
+.MuiDialogContent-root::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.MuiDialogContent-root::-webkit-scrollbar-thumb {
+    background: #bdbdbd;
+    border-radius: 10px;
+}
+
+.MuiDialogContent-root::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .two-column {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .education-form {
+        gap: 17px;
+    }
+
+}
+
+/* Education Main Container */
+.education-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Header */
+.education-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.education-header h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Education List */
+.education-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Individual Education Card */
+.education-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e2e5e9;
+    border-radius: 10px;
+    transition: box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    box-sizing: border-box;
+}
+
+.education-card:hover {
+    border-color: #c8d9eb;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Details */
+.education-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.education-activity {
+    margin: 0 0 7px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.education-school {
+    margin: 0 0 7px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+.education-grade {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #666;
+}
+
+.education-duration {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #777;
+}
+
+.education-duration-separator {
+    color: #999;
+}
+
+/* Edit and Delete Buttons */
+.education-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.education-actions>span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Empty State */
+.education-empty {
+    padding: 24px 16px;
+    text-align: center;
+    color: #777;
+    border: 1px dashed #d5d9de;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.education-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .education-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .education-activity {
+        font-size: 16px;
+    }
+
+    .education-school {
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .education-header h3 {
+        font-size: 20px;
+    }
+
+    .education-list {
+        gap: 10px;
+    }
+
+    .education-card {
+        padding: 12px;
+        gap: 8px;
+        border-radius: 8px;
+    }
+
+    .education-activity {
+        font-size: 15px;
+    }
+
+    .education-school {
+        font-size: 13px;
+    }
+
+    .education-grade,
+    .education-duration {
+        font-size: 12px;
+    }
+
+    .education-actions {
+        gap: 4px;
+    }
+}

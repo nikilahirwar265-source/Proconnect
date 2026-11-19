@@ -1,0 +1,128 @@
+.education-container {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.education-heading {
+    font-size: 22px;
+    font-weight: 700;
+    color: #191919;
+    margin: 0 0 8px;
+}
+
+/* Individual education item */
+.education-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.education-card:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+/* Education icon */
+.education-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eef3f8;
+    border-radius: 8px;
+    font-size: 27px;
+}
+
+/* Details */
+.education-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.education-school {
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.education-degree {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 7px;
+    line-height: 1.6;
+}
+
+.education-duration {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.education-grade {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.education-activity {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.7;
+}
+
+.education-activity strong,
+.education-grade strong {
+    color: #222;
+}
+
+.education-activity p {
+    margin: 5px 0 0;
+    white-space: pre-wrap;
+}
+
+.education-empty {
+    font-size: 14px;
+    color: #777;
+    padding: 12px 0;
+}
+
+/* Tablet and mobile */
+@media (max-width: 600px) {
+    .education-heading {
+        font-size: 20px;
+    }
+
+    .education-card {
+        gap: 12px;
+        padding: 18px 0;
+    }
+
+    .education-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .education-school {
+        font-size: 16px;
+    }
+
+    .education-degree {
+        font-size: 14px;
+    }
+
+    .education-duration,
+    .education-grade,
+    .education-activity {
+        font-size: 13px;
+    }
+}

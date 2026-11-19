@@ -1,0 +1,319 @@
+/* Home feed container */
+.home-feed {
+    width: 100%;
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+/* Feed heading */
+.home-feed-title {
+    margin: 0 0 18px;
+    color: #222;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Individual post card */
+.feed-post {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 1px solid #e4e6e8;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Header */
+.feed-post-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+}
+
+/* User profile picture */
+.feed-profile-image {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    background-color: #edf0f3;
+}
+
+/* User details */
+.feed-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.feed-user-info h3 {
+    margin: 2px 0 4px;
+    color: #222;
+    font-size: 16px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.feed-headline {
+    margin: 0 0 5px;
+    color: #62676b;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.feed-post-date {
+    display: block;
+    color: #858b91;
+    font-size: 12px;
+}
+
+/* Follow button */
+.feed-follow-btn {
+    flex-shrink: 0;
+    padding: 7px 13px;
+    border: 1px solid #0a66c2;
+    border-radius: 22px;
+    background-color: #fff;
+    color: #0a66c2;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.following-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.415);
+    border-radius: 25px;
+    color: rgba(0, 0, 0, 0.438);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: not-allowed;
+    opacity: 0.9;
+}
+
+.following-check {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.following-btn:disabled {
+    pointer-events: none;
+}
+
+/* Mobile responsive */
+
+
+.feed-follow-btn:hover {
+    background-color: #e8f3ff;
+}
+
+/* Caption */
+.feed-post-caption {
+    margin: 18px 0;
+    color: #252525;
+    font-size: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive media grid */
+.feed-media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.feed-media-item {
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #f1f3f5;
+}
+
+.feed-media-item img,
+.feed-media-item video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* One image fills the post width */
+.feed-media-grid.single-media {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.feed-media-grid.single-media .feed-media-item {
+    aspect-ratio: auto;
+    max-height: 520px;
+}
+
+.feed-media-grid.single-media img,
+.feed-media-grid.single-media video {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+}
+
+/* Post actions */
+.feed-post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 13px;
+    border-top: 1px solid #e8eaed;
+}
+
+.feed-post-footer span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #606770;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.feed-post-footer span:hover {
+    color: #0a66c2;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .home-feed {
+        margin: 14px auto;
+        padding: 0 12px;
+    }
+
+    .feed-post {
+        padding: 16px;
+    }
+
+    .home-feed-title {
+        font-size: 22px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .home-feed {
+        margin: 10px auto;
+        padding: 0 6px;
+    }
+
+    .feed-post {
+        padding: 13px;
+        margin-bottom: 12px;
+        border-radius: 9px;
+    }
+
+    .feed-profile-image {
+        width: 44px;
+        height: 44px;
+    }
+
+    .feed-post-header {
+        gap: 9px;
+    }
+
+    .feed-user-info h3 {
+        font-size: 14px;
+    }
+
+    .feed-headline {
+        font-size: 12px;
+    }
+
+    .feed-follow-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .following-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+    }
+
+    .feed-post-caption {
+        margin: 14px 0;
+        font-size: 14px;
+    }
+
+    .feed-media-grid {
+        gap: 3px;
+        border-radius: 6px;
+    }
+
+    .feed-post-footer {
+        gap: 4px;
+    }
+
+    .feed-post-footer span {
+        gap: 4px;
+        font-size: 12px;
+    }
+}
+
+.caption-text {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.caption-text.expanded {
+    display: block;
+    overflow: visible;
+}
+
+.caption-toggle {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #0a66c2;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.caption-toggle:hover {
+    text-decoration: underline;
+}
+
+.own-post-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background-color: #f0f2f5;
+    color: #606770;
+    font-size: 13px;
+    font-weight: 600;
+}

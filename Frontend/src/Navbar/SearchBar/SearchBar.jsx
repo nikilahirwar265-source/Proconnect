@@ -1,0 +1,108 @@
+import { useState } from "react";
+import "../../Styles/SearchBar/SearchBar.css";
+import { useNavigate } from "react-router-dom";
+
+
+export function SearchBar() {
+    const [searchText, setSearchText] = useState("");
+    const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+    const [users, setUsers] = useState(null);
+    const navigate = useNavigate();
+
+    const handleOnChange = async (e) => {
+        setSearchText(e.target.value);
+        if (searchText === "") return;
+        const res = await fetch("http://localhost:8080/Search/User", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                SearchText: searchText
+            })
+
+
+        });
+        const Data = await res.json();
+        setUsers(Data.userData);
+
+    }
+    // VisitUser Profile
+    const goToUserProfile = async (userProfileId, username) => {
+        navigate("/visitUserProfile", {
+            state: {
+                userProfileId: userProfileId,
+                username: username
+            }
+        });
+
+    }
+
+    return (
+        <div className="search-page">
+
+            {/* Search Bar */}
+            <div className="search-box">
+                <input
+                    type="search"
+                    placeholder="Search people"
+                    value={searchText}
+                    onChange={handleOnChange}
+                    aria-label="Search people and posts"
+                />
+            </div>
+
+            {/* Users */}
+            {users && users.length > 0 ? (
+
+                <div className="search-users">
+
+                    {users.map((user) => {
+
+                        return (
+                            <div
+                                className="search-user-card"
+                                key={user._id}
+                                onClick={() => { goToUserProfile(user?._id, user?.profileOwner?.username); }}
+                            >
+
+                                <img
+                                    src={user?.profile_image?.url}
+                                    alt="profileImage"
+                                    className="search-user-image"
+                                />
+
+                                <div className="search-user-info">
+
+                                    <span className="search-username">
+                                        {user?.profileOwner?.username}
+                                    </span>
+
+                                    <span className="search-headline">
+                                        {user?.headline || "No headline"}
+                                    </span>
+
+                                </div>
+
+                            </div>
+                        );
+
+                    })}
+
+                </div>
+
+            ) : (
+
+                searchText.length > 0 && (
+                    <div className="search-not-found">
+                        Users Not Found
+                    </div>
+                )
+
+            )}
+
+        </div>
+    );
+
+}
