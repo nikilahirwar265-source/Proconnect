@@ -8,17 +8,20 @@ import { UserPosts } from "./userPosts";
 import { Nabvar } from "../Nabvar";
 import { useNavigate } from "react-router-dom";
 import { FollowButton } from "./FollowButton";
+import { ProfileSkeleton } from "../UserProfile/ProfileSkeleton";
 export function VisitUserProfile() {
     const [Data, setData] = useState(null);
     const [currentProfile, setCurrentProfile] = useState(null);
     const location = useLocation();
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
 
 
     const { userProfileId, username } = location.state || {};
     useEffect(() => {
         const userData = async () => {
             try {
+                setLoading(true);
                 const res = await fetch("http://localhost:8080/visitUserProfile/", {
                     method: "POST",
                     headers: {
@@ -39,6 +42,8 @@ export function VisitUserProfile() {
 
             } catch (err) {
                 console.log(err);
+            } finally {
+                setLoading(false);
             }
 
         }
@@ -71,6 +76,11 @@ export function VisitUserProfile() {
             }
         });
     }
+
+    if (loading) {
+        return <ProfileSkeleton />
+    }
+
 
     return (
         <>

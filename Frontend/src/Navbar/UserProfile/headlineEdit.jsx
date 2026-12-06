@@ -45,6 +45,7 @@ export function EditDialog() {
         setOpen(false);
     };
 
+
     return (
         <>
             <Button variant="outlined" onClick={handleClickOpen} >
@@ -84,6 +85,7 @@ export function EditDialog() {
                             onChange={(e) => setAbout(e.target.value)}
                             margin="dense"
                             placeholder="add the headline "
+
                         />
                     </form>
 

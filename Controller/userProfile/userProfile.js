@@ -1,7 +1,7 @@
 
 const userProfile = require("../../models/userProfile");
 const Educations = require("../../models/Education");
-
+const Skill = require("../../models/Skills");
 
 // show UserProfileData api
 module.exports.showUserProfileData = async (req, res, next) => {
@@ -95,7 +95,7 @@ module.exports.addUserEducation = async (req, res, next) => {
         console.log(err);
         return res.status(500).json({
             success: false,
-            Data: Data
+            message: "internal server Error"
         });
     }
 
@@ -108,7 +108,7 @@ module.exports.editUserEducation = async (req, res, next) => {
         const educationData = await Educations.findOneAndUpdate({ _id: Education_id }, { ...Education });
         console.log(educationData);
         return res.status(200).json({
-            success: false,
+            success: true,
             Data: educationData
         });
 
@@ -149,7 +149,7 @@ module.exports.deleteUserEducation = async (req, res, next) => {
         const userInfo = await userProfile.findByIdAndUpdate({ _id: userProfileId }, { $pull: { educations: { id: EducationId } } })
             .populate('educations');
         return res.status(200).json({
-            success: false,
+            success: true,
             message: "Data was deleted Successfully"
         });
 
@@ -163,4 +163,79 @@ module.exports.deleteUserEducation = async (req, res, next) => {
         });
     }
 
+}
+
+// add user Skills api
+module.exports.addSkills = async (req, res, next) => {
+    try {
+        const { userProfileId, skill } = req.body;
+
+        const userSkill = new Skill({ skill: skill });
+        await userSkill.save();
+
+        const userInfo = await userProfile.findById({ _id: userProfileId }).populate(["Skills"]);
+        userInfo.Skills.push(userSkill.id);
+        await userInfo.save();
+        const userData = await userProfile.findById({ _id: userProfileId }).populate(["Skills"]);
+
+        return res.status(200).json({
+            success: true,
+            userSkills: userData.Skills
+        });
+
+
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            success: false,
+            message: "internal server Error"
+        });
+    }
+}
+
+// show user Skills api
+module.exports.showUserSkills = async (req, res, next) => {
+    try {
+        const { userProfileId } = req.body;
+
+        const userData = await userProfile.findById({ _id: userProfileId }).populate(["Skills"]);
+
+        return res.status(200).json({
+            success: true,
+            userSkills: userData.Skills
+        });
+
+
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            success: false,
+            message: "internal server Error"
+        });
+    }
+}
+
+// user skills destroy api
+module.exports.userSkillDestroy = async (req, res, next) => {
+    try {
+        const { userProfileId, Skill_Id } = req.body;
+        const SkillAboutData = await Skill.findByIdAndDelete({ _id: Skill_Id });
+
+        const userInfo = await userProfile.findByIdAndUpdate({ _id: userProfileId }, { $pull: { Skills: { id: Skill_Id } } })
+            .populate('Skills');
+
+
+        return res.status(200).json({
+            success: true,
+            message: "Data was deleted Successfully"
+        });
+
+
+    } catch (err) {
+        console.log(err);
+        return res.status(500).json({
+            success: false,
+            message: "internal server Error"
+        });
+    }
 }

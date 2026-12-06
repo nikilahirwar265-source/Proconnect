@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
-// const skill = require('./Skills');
+const skill = require('./Skills');
 const post = require('./post.js');
 const education = require('./Education.js');
 const User = require('./User.js');
@@ -33,12 +33,13 @@ const userProfileSchema = new Schema({
         }
     },
     About: {
-        type: String
+        type: String,
+        required: true,
     },
     headline: {
         type: String,
+
     },
-    Skills: [],
     posts: [{
         type: Schema.Types.ObjectId,
         ref: 'post'
@@ -46,6 +47,10 @@ const userProfileSchema = new Schema({
     educations: [{
         type: Schema.Types.ObjectId,
         ref: 'education'
+    }],
+    Skills: [{
+        type: Schema.Types.ObjectId,
+        ref: "skill"
     }],
     following: [{
         type: Schema.Types.ObjectId,

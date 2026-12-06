@@ -1,12 +1,13 @@
-// const mongoose = require('mongoose');
-// const { Schema } = mongoose;
+const mongoose = require('mongoose');
+const { Schema } = mongoose;
 
-// const Skills = Schema({
-//     skill: {
-//         type: String
-//     }
-// });
+const Skills = Schema({
+    skill: {
+        type: String,
+        required: true
+    }
+});
 
-// const skill = mongoose.model('skill', Skills);
+const skill = mongoose.model('skill', Skills);
 
-// module.exports = skill;
+module.exports = skill;

@@ -8,10 +8,12 @@ import SendIcon from "@mui/icons-material/Send";
 import CloseIcon from "@mui/icons-material/Close";
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-
+import { UserChatsSkeleton } from "./userChatsSkeleton";
 
 export function UsersChats() {
     const location = useLocation();
+
+
     const [userChats, setUserChats] = useState([]);
     const [sendMessage, setSendMessage] = useState("");
     const { userProfileId, username, profileImage, headline, currentProfileId } = location.state || {};
@@ -19,6 +21,7 @@ export function UsersChats() {
 
     const userChatsData = async () => {
         try {
+
             const res = await fetch("http://localhost:8080/messages/userChats", {
                 method: "POST",
                 headers: {
@@ -40,6 +43,7 @@ export function UsersChats() {
         }
 
     }
+
 
     useEffect(() => {
 
@@ -145,10 +149,12 @@ export function UsersChats() {
     };
 
 
+
     const handleSubmit = async (event) => {
         try {
             event.preventDefault();
             console.log(sendMessage);
+
             const res = await fetch("http://localhost:8080/messages/send", {
                 method: "POST",
                 headers: {
@@ -184,6 +190,10 @@ export function UsersChats() {
             }
         });
 
+    }
+
+    if (!username) {
+        return <div className="chat-page"><UserChatsSkeleton /></div>
     }
 
     return (

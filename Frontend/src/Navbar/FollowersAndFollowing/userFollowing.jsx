@@ -4,6 +4,7 @@ import { FollowButton } from "../Networks/FollowButton";
 import "../../Styles/FollowersAndFollowing/FollowersAndFollowing.css";
 import "../../Styles/FollowersAndFollowing/FollowandFollowingButton.css";
 import { useNavigate } from "react-router-dom";
+import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
 
 
 export function UserFollowing({ userFollowing, currentProfile }) {
@@ -20,6 +21,19 @@ export function UserFollowing({ userFollowing, currentProfile }) {
             }
         });
 
+    }
+    if (!userFollowing) {
+        return <div className="connection-container">
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+        </div>
     }
     return (
         <div className="connection-container">

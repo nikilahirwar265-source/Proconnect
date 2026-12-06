@@ -4,10 +4,12 @@ import { FollowButton } from "../Networks/FollowButton";
 import "../../Styles/FollowersAndFollowing/FollowersAndFollowing.css";
 import "../../Styles/FollowersAndFollowing/FollowandFollowingButton.css";
 import { useNavigate } from "react-router-dom";
+import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
 
 
 export function UserFollowers({ userFollowers, currentProfile }) {
     const navigate = useNavigate();
+
 
     const goToUserProfile = async (userProfileId, username) => {
 
@@ -20,6 +22,19 @@ export function UserFollowers({ userFollowers, currentProfile }) {
             }
         });
 
+    }
+    if (!userFollowers) {
+        return <div className="connection-container">
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+        </div>
     }
 
     return (

@@ -112,16 +112,18 @@ export function Headline({ Headline, userProfileId }) {
 
                         <DialogContent>
 
-                            <form action="">
+                            <form>
                                 <TextField
                                     label="Headline"
                                     multiline
+                                    required
                                     rows={5}
                                     fullWidth
                                     value={headline}
                                     onChange={(e) => setHeadline(e.target.value)}
                                     margin="dense"
                                     placeholder="add the headline "
+
                                 />
                                 <DialogActions>
 

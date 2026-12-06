@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { FollowButton } from "../Networks/FollowButton";
 import "../../Styles/HomePage/HomePage.css"
 import { PostComment } from "./PostComment";
+import { HomeSkeleton } from "./HomeSkeleton";
 
 export function HomePage() {
     const [usersData, setUsersData] = useState([]);
@@ -16,13 +17,15 @@ export function HomePage() {
     const [expandedPosts, setExpandedPosts] = useState({});
     const [userComments_id, setUserComments_id] = useState("");
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
 
 
     // Render data one time
     useEffect(() => {
         const userData = async () => {
             try {
-                console.log("userData is work");
+
+                setLoading(true);
                 const res = await fetch("http://localhost:8080/HomePage/", {
                     method: "POST",
                     headers: {
@@ -42,6 +45,8 @@ export function HomePage() {
 
             } catch (err) {
                 console.log(err);
+            } finally {
+                setLoading(false);
             }
         }
         userData();
@@ -56,6 +61,10 @@ export function HomePage() {
             }
         });
 
+    }
+
+    if (loading) {
+        return <HomeSkeleton />;
     }
 
     return (
@@ -205,6 +214,7 @@ export function HomePage() {
                     </article>
                 ))}
             </div>
+
 
         </>
     );

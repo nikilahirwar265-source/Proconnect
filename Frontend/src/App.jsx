@@ -10,7 +10,7 @@ import { Networks } from './Navbar/Networks/Networks.jsx';
 import { UserProfile } from './Navbar/UserProfile/userProfile';
 import { UserConversations } from './Navbar/Message/userConversations.jsx';
 import { UsersChats } from './Navbar/Message/usersChats.jsx';
-import { Posts } from './Navbar/Post/post.jsx';
+
 import { VisitUserProfile } from './Navbar/Networks/visitUserProfile.jsx';
 import { LoginForm } from "./Authentication/loginForm";
 import { ViewFollowersAndFollowing } from './Navbar/FollowersAndFollowing/followersAndFollowing.jsx';
@@ -50,7 +50,7 @@ function App() {
         <Routes>
           <Route path='/home' element={<HomePage />}></Route>
           <Route path="/networks" element={<Networks />} />
-          <Route path="/create-post" element={<Posts />} />
+
           <Route path="/profile" element={<UserProfile />} />
           <Route path="/userConversations" element={< UserConversations />} />
           <Route path='/usersChats' element={<UsersChats />}></Route>

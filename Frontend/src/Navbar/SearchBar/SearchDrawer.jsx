@@ -4,32 +4,39 @@ import "../../Styles/SearchBar/SearchDrawer.css";
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 import "../../Styles/Nabvar/Nabvar.css";
+import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
 
 
 export function SearchDrawer() {
     const [showDrawer, setShowDrawer] = useState(false);
     const [searchText, setSearchText] = useState("");
-
     const [users, setUsers] = useState(null);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     const handleOnChange = async (e) => {
-        setSearchText(e.target.value);
-        if (searchText === "") return;
-        const res = await fetch("http://localhost:8080/Search/User", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            credentials: "include",
-            body: JSON.stringify({
-                SearchText: searchText
-            })
+        try {
+            setLoading(true);
+            setSearchText(e.target.value);
+            if (searchText === "") return;
+            const res = await fetch("http://localhost:8080/Search/User", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    SearchText: searchText
+                })
+            });
+            const Data = await res.json();
+            setUsers(Data.userData);
 
-
-        });
-        const Data = await res.json();
-        setUsers(Data.userData);
+        } catch (err) {
+            console.log(err);
+        } finally {
+            setLoading(false);
+        }
 
     }
 
@@ -43,6 +50,7 @@ export function SearchDrawer() {
         });
 
     }
+
 
     return (
         <div className="search-container">
@@ -110,8 +118,16 @@ export function SearchDrawer() {
                     ) : (
                         <div className="no-users">
 
+                            {(searchText.length > 1 && !loading) ?
+                                <div>Users not found!</div> :
+                                <div><UserConversationsSkeleton />
+                                    <UserConversationsSkeleton />
+                                    <UserConversationsSkeleton />
+                                </div>
+                            }
                         </div>
                     )}
+
 
                 </div>
             )}

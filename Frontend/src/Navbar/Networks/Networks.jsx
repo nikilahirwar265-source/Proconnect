@@ -8,18 +8,22 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import SendIcon from '@mui/icons-material/Send';
 import Stack from '@mui/material/Stack';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
+import { UserProfileCardSkeleton } from "./UserProfileCardSkeleton";
+import Box from "@mui/material/Box";
+
 
 
 export function Networks() {
     const [usersData, setUsersData] = useState([]);
     const [logInUser, setLogInUser] = useState(null);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
 
     useEffect(() => {
         const userData = async () => {
             try {
-
+                setLoading(true);
                 const res = await fetch("http://localhost:8080/Networks/", {
                     method: "POST",
                     headers: {
@@ -36,12 +40,16 @@ export function Networks() {
 
             } catch (err) {
                 console.log(err);
+            } finally {
+                setLoading(false);
             }
 
         }
 
         userData();
     }, []);
+
+
 
 
 
@@ -57,6 +65,32 @@ export function Networks() {
         });
 
     }
+    if (loading) {
+        return (
+            <Box
+                sx={{
+                    width: "100%",
+                    maxWidth: "1200px",
+                    margin: "20px auto",
+                    padding: "15px",
+                    boxSizing: "border-box",
+                    display: "grid",
+                    gridTemplateColumns: {
+                        xs: "1fr",
+                        sm: "repeat(2, 1fr)",
+                        md: "repeat(3, 1fr)",
+                        lg: "repeat(4, 1fr)",
+                    },
+                    gap: "20px",
+                }}
+            >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+                    <UserProfileCardSkeleton key={item} />
+                ))}
+            </Box>
+        );
+    }
+
     return (<>
         <UserInvitations />
         <div className="users-container">
@@ -116,8 +150,6 @@ export function Networks() {
                             </div>
 
                         }
-
-
                     </div>
                 );
 

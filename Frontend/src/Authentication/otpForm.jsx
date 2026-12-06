@@ -17,7 +17,7 @@ export function OtpForm() {
     const [otp, setOtp] = useState(["", "", "", "", "", ""]);
     const inputRefs = useRef([]);
     const [alert, setAlert] = useState({ alert1: false, alert2: false, alert3: false });
-    const [timeLeft, setTimeLeft] = useState(1 * 60);
+    const [timeLeft, setTimeLeft] = useState(5 * 60);
     const minutes = Math.floor(timeLeft / 60);
     const seconds = timeLeft % 60;
     const location = useLocation();

@@ -17,6 +17,9 @@ import EditSharpIcon from '@mui/icons-material/EditSharp';
 export function EducationsEditButton({ EducationData }) {
     const [open, setOpen] = useState(false);
     const [scroll, setScroll] = useState("paper");
+    const [loader, setLoader] = useState(false);
+    const [openSnackbar, setOpenSnackbar] = useState(false);
+    const [errors, setErrors] = useState({});
     const years = [
         1925, 1926, 1927, 1928, 1929, 1930, 1931, 1932, 1933, 1934, 1935, 1936, 1937, 1938, 1939, 1940, 1941, 1942, 1943, 1944,
         1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964,
@@ -56,12 +59,17 @@ export function EducationsEditButton({ EducationData }) {
     };
 
     const handleSubmit = async (e) => {
-        e.preventDefault();
+
 
         try {
             e.preventDefault();
-            setOpen(false);
+
+
+            if (!validateForm()) {
+                return;
+            }
             console.log(education);
+            setLoader(true);
             const res = await fetch("http://localhost:8080/userProfile/Educations/Edit", {
                 method: "PATCH",
                 headers: {
@@ -76,10 +84,18 @@ export function EducationsEditButton({ EducationData }) {
             });
 
             const response = await res.json();
-            console.log(response.Data);
+            if (response.status === 200 || response.status === 201) {
+                setLoader(false);
+                setOpenSnackbar(true);
+
+
+            }
+
 
         } catch (err) {
             console.log(err);
+            setLoader(false)
+            setOpen(false);
 
         }
 
@@ -98,6 +114,71 @@ export function EducationsEditButton({ EducationData }) {
             }
         }
     }, [open]);
+
+    const validateForm = () => {
+        let newErrors = {};
+
+        // School Validation
+        if (!education.School.trim()) {
+            newErrors.School = "School / University is required";
+        }
+
+        // Degree Validation
+        if (!education.Degree.trim()) {
+            newErrors.Degree = "Degree is required";
+        }
+
+        // Field Validation
+        if (!education.Field.trim()) {
+            newErrors.Field = "Field of Study is required";
+        }
+
+        // Start Month
+        if (!education.startMonth) {
+            newErrors.startMonth = "Please select start month";
+        }
+
+        // Start Year
+        if (!education.startYear) {
+            newErrors.startYear = "Please select start year";
+        }
+
+        // End Month
+        if (!education.endMonth) {
+            newErrors.endMonth = "Please select end month";
+        }
+
+        // End Year
+        if (!education.endYear) {
+            newErrors.endYear = "Please select end year";
+        }
+
+        // Date Validation
+        if (
+            education.startYear &&
+            education.endYear &&
+            education.startMonth &&
+            education.endMonth
+        ) {
+            const monthIndex = (month) => months.indexOf(month);
+
+            const startDate =
+                Number(education.startYear) * 12 +
+                monthIndex(education.startMonth);
+
+            const endDate =
+                Number(education.endYear) * 12 +
+                monthIndex(education.endMonth);
+
+            if (endDate < startDate) {
+                newErrors.endYear = "End date cannot be before start date";
+            }
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
+    };
 
     return (<>
 
@@ -154,7 +235,13 @@ export function EducationsEditButton({ EducationData }) {
                             placeholder="Enter university name"
                             value={education.School}
                             onChange={handleChange}
+                            className={errors.School ? "input-error" : ""}
                         />
+
+                        {errors.School && (
+                            <p className="error-message">{errors.School}</p>
+                        )}
+
                     </div>
 
 
@@ -172,7 +259,11 @@ export function EducationsEditButton({ EducationData }) {
                             placeholder="Example: B.Tech"
                             value={education.Degree}
                             onChange={handleChange}
+                            className={errors.Degree ? "input-error" : ""}
                         />
+                        {errors.Degree && (
+                            <p className="error-message">{errors.Degree}</p>
+                        )}
                     </div>
 
 
@@ -190,7 +281,11 @@ export function EducationsEditButton({ EducationData }) {
                             placeholder="Example: Computer Science"
                             value={education.Field}
                             onChange={handleChange}
+                            className={errors.Field ? "input-error" : ""}
                         />
+                        {errors.Field && (
+                            <p className="error-message">{errors.Field}</p>
+                        )}
                     </div>
 
 
@@ -209,6 +304,7 @@ export function EducationsEditButton({ EducationData }) {
                                 value={education.startMonth}
                                 label="Month"
                                 onChange={handleChange}
+                                error={Boolean(errors.startMonth)}
                             >
                                 <MenuItem>
                                     <em>Month</em>
@@ -218,8 +314,9 @@ export function EducationsEditButton({ EducationData }) {
                                         <MenuItem key={month} value={month}>{month}</MenuItem>
                                     );
                                 })}
-
-
+                                {errors.startMonth && (
+                                    <p className="error-message">{errors.startMonth}</p>
+                                )}
 
                             </Select>
                         </div>
@@ -232,6 +329,7 @@ export function EducationsEditButton({ EducationData }) {
                                 value={education.startYear}
                                 label="Year"
                                 onChange={handleChange}
+                                error={Boolean(errors.startYear)}
                             ><MenuItem>
                                     <em>Year</em>
                                 </MenuItem>
@@ -244,6 +342,9 @@ export function EducationsEditButton({ EducationData }) {
                                     })
                                 }
                             </Select>
+                            {errors.startYear && (
+                                <p className="error-message">{errors.startYear}</p>
+                            )}
 
                         </div>
 
@@ -263,6 +364,7 @@ export function EducationsEditButton({ EducationData }) {
                                 value={education.endMonth}
                                 label="Month"
                                 onChange={handleChange}
+                                error={Boolean(errors.endMonth)}
                             >
                                 <MenuItem>
                                     <em>Month</em>
@@ -272,6 +374,9 @@ export function EducationsEditButton({ EducationData }) {
                                         <MenuItem key={month} value={month}>{month}</MenuItem>
                                     );
                                 })}
+                                {errors.endMonth && (
+                                    <p className="error-message">{errors.endMonth}</p>
+                                )}
 
 
                             </Select>
@@ -285,6 +390,7 @@ export function EducationsEditButton({ EducationData }) {
                                 value={education.endYear}
                                 label="Year"
                                 onChange={handleChange}
+                                error={Boolean(errors.endYear)}
                             >
                                 <MenuItem>
                                     <em>Year</em>
@@ -294,6 +400,9 @@ export function EducationsEditButton({ EducationData }) {
                                         return <MenuItem key={year} value={year}>{year}</MenuItem>
                                     })
                                 }
+                                {errors.endYear && (
+                                    <p className="error-message">{errors.endYear}</p>
+                                )}
 
                             </Select>
                         </div>
@@ -355,15 +464,19 @@ export function EducationsEditButton({ EducationData }) {
                     Cancel
                 </Button>
 
-                <Button
-                    type="submit"
-                    form="education-form"
-                    variant="contained"
-
-                    onClick={handleSubmit}
-                >
-                    Save Education
-                </Button>
+                {(loader) ? <button class="btn btn-primary" type="button" disabled>
+                    <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                    Submiting...
+                </button> :
+                    <Button
+                        type="submit"
+                        form="education-form"
+                        variant="contained"
+                        onClick={handleSubmit}
+                    >
+                        Edit
+                    </Button>
+                }
 
             </DialogActions>
 

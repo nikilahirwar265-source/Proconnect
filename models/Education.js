@@ -38,11 +38,11 @@ const educationSchema = Schema({
     },
     Grade: {
         type: String,
-        required: true
+
     },
     Activity: {
         type: String,
-        require: true,
+
         trim: true
     }
 

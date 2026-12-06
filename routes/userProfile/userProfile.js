@@ -24,6 +24,16 @@ router.post("/showEducations", controller.showUserEducations);
 // delete education data 
 router.delete("/deleteEducation", controller.deleteUserEducation);
 
+// add user Skills
+router.post("/addSkills", controller.addSkills);
+
+// show userSkills
+router.post("/showUserSkills", controller.showUserSkills);
+
+// user skills delete
+router.delete("/userSkillDelete", controller.userSkillDestroy);
+
+
 //
 
 module.exports = router;

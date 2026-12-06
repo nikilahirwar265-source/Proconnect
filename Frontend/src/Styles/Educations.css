@@ -257,3 +257,14 @@
         gap: 4px;
     }
 }
+
+.error-message {
+    color: #d32f2f;
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.input-error {
+    border: 1px solid #d32f2f !important;
+    outline: none;
+}

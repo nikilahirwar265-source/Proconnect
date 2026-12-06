@@ -1,0 +1,38 @@
+.skills-list {
+    width: 100%;
+}
+
+.skill-item {
+    width: 100%;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 5px;
+    box-sizing: border-box;
+
+    border-bottom: 1px solid #ddd;
+}
+
+.skill-name {
+    font-size: 16px;
+    font-weight: 500;
+
+    /* Long skill name ko handle karega */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    flex: 1;
+    min-width: 0;
+}
+
+.skill-delete {
+    flex-shrink: 0;
+    margin-left: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -29,7 +29,7 @@ module.exports.signup = async (req, res) => {
             digits: true
         });
 
-        const expiresAt = new Date(Date.now() + 1 * 60 * 1000);
+        const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
         const result = await OTP.findOneAndUpdate({ email }, { email: email, otp: otp, expiresAt: expiresAt }, { upsert: true });
         console.log(result);
         console.log(otp);

@@ -10,6 +10,8 @@ import { BackgroundImage } from "./bgImageButton";
 import { SnackbarProvider, useSnackbar } from 'notistack';
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { ShowSkills } from "./showSkills";
+import { ProfileSkeleton } from "./ProfileSkeleton";
 
 export function UserProfile() {
     const { enqueueSnackbar } = useSnackbar();
@@ -94,12 +96,15 @@ export function UserProfile() {
                     </div>
                     <UserAbout About={userData.About} userProfileId={userData._id} />
                     <Educations userProfileId={userData._id} />
+                    <div><ShowSkills userProfileId={userData._id} /></div>
 
                     <div><Post userProfileId={userData._id} /></div>
 
+
+
                 </SnackbarProvider>
             </div> :
-            <div>Data Loading</div>
+            <div><ProfileSkeleton /></div>
         }
 
     </>);

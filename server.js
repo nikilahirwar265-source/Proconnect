@@ -31,24 +31,27 @@ main().then((data) => {
 });
 
 async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/linkedin');
+    await mongoose.connect('mongodb://127.0.0.1:27017/Linkedin');
 
 }
-// const Mongo_URL = process.env.ATLASDB_URL;
-// main().then((data) => {
-//     console.log("connected Successfully");
-//     console.log("MongoDB Atlas connected successfully");
+
+// require('dotenv').config();
 
 
-// }).catch((err) => {
-//     console.log("connections failed", err);
-// });
+
+// const MONGO_URL_ATLAS = process.env.ATLASDB_URL;
+
+// main()
+//     .then(() => {
+//         console.log("MongoDB Connected");
+//     })
+//     .catch((err) => {
+//         console.log(err);
+//     });
 
 // async function main() {
-//     await mongoose.connect(process.env.ATLASDB_URL);
-
+//     await mongoose.connect(MONGO_URL_ATLAS);
 // }
-
 
 
 const { v4: uuidv4 } = require("uuid");

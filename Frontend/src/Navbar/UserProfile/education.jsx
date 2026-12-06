@@ -13,12 +13,16 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
+import Snackbar from "@mui/material/Snackbar";
+import Alert from "@mui/material/Alert";
 
 export function Educations({ userProfileId }) {
     const [open, setOpen] = useState(false);
+    const [errors, setErrors] = useState({});
     const [scroll, setScroll] = useState("paper");
+    const [loader, setLoader] = useState(false);
+    const [openSnackbar, setOpenSnackbar] = useState(false);
     const years = [
-        1925, 1926, 1927, 1928, 1929, 1930, 1931, 1932, 1933, 1934, 1935, 1936, 1937, 1938, 1939, 1940, 1941, 1942, 1943, 1944,
         1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964,
         1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984,
         1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004,
@@ -90,6 +94,10 @@ export function Educations({ userProfileId }) {
 
         try {
             e.preventDefault();
+            if (!validateForm()) {
+                return;
+            }
+            setLoader(true);
 
             const res = await fetch("http://localhost:8080/userProfile/Educations", {
                 method: "POST",
@@ -103,11 +111,20 @@ export function Educations({ userProfileId }) {
 
                 })
             });
+            const response = await res.json();
+
+            if (response.status === 200 || response.status === 201) {
+                setLoader(false);
+                setOpenSnackbar(true);
+                console.log(response.Data);
+
+            }
             getEducation();
 
             setEducation("");
         } catch (err) {
             console.log(err);
+            setLoader(false);
 
         }
 
@@ -127,8 +144,92 @@ export function Educations({ userProfileId }) {
         }
     }, [open]);
 
+    const validateForm = () => {
+        let newErrors = {};
+
+        // School Validation
+        if (!education.School.trim()) {
+            newErrors.School = "School / University is required";
+        }
+
+        // Degree Validation
+        if (!education.Degree.trim()) {
+            newErrors.Degree = "Degree is required";
+        }
+
+        // Field Validation
+        if (!education.Field.trim()) {
+            newErrors.Field = "Field of Study is required";
+        }
+
+        // Start Month
+        if (!education.startMonth) {
+            newErrors.startMonth = "Please select start month";
+        }
+
+        // Start Year
+        if (!education.startYear) {
+            newErrors.startYear = "Please select start year";
+        }
+
+        // End Month
+        if (!education.endMonth) {
+            newErrors.endMonth = "Please select end month";
+        }
+
+        // End Year
+        if (!education.endYear) {
+            newErrors.endYear = "Please select end year";
+        }
+
+        // Date Validation
+        if (
+            education.startYear &&
+            education.endYear &&
+            education.startMonth &&
+            education.endMonth
+        ) {
+            const monthIndex = (month) => months.indexOf(month);
+
+            const startDate =
+                Number(education.startYear) * 12 +
+                monthIndex(education.startMonth);
+
+            const endDate =
+                Number(education.endYear) * 12 +
+                monthIndex(education.endMonth);
+
+            if (endDate < startDate) {
+                newErrors.endYear = "End date cannot be before start date";
+            }
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
+    };
+
+
     return (<>
         <div >
+            <Snackbar
+                open={openSnackbar}
+                autoHideDuration={3000}
+                onClose={() => setOpenSnackbar(false)}
+                anchorOrigin={{
+                    vertical: "top",
+                    horizontal: "right"
+                }}
+            >
+                <Alert
+                    onClose={() => setOpenSnackbar(false)}
+                    severity="success"
+                    variant="filled"
+                    sx={{ width: "100%" }}
+                >
+                    Education details added successfully!
+                </Alert>
+            </Snackbar>
             <div className="education-header">
                 <h3>Education</h3>
                 <AddSharpIcon className="add-icon" sx={{ fontSize: 40 }} onClick={handleClickOpen("paper")} />
@@ -169,7 +270,8 @@ export function Educations({ userProfileId }) {
 
                     <form
                         onSubmit={handleSubmit}
-                        className="education-form"
+                        className="education-form "
+
                     >
 
                         {/* School */}
@@ -186,7 +288,13 @@ export function Educations({ userProfileId }) {
                                 placeholder="Enter university name"
                                 value={education.School}
                                 onChange={handleChange}
+                                className={errors.School ? "input-error" : ""}
                             />
+
+                            {errors.School && (
+                                <p className="error-message">{errors.School}</p>
+                            )}
+
                         </div>
 
 
@@ -204,7 +312,12 @@ export function Educations({ userProfileId }) {
                                 placeholder="Example: B.Tech"
                                 value={education.Degree}
                                 onChange={handleChange}
+                                className={errors.Degree ? "input-error" : ""}
                             />
+
+                            {errors.Degree && (
+                                <p className="error-message">{errors.Degree}</p>
+                            )}
                         </div>
 
 
@@ -222,7 +335,12 @@ export function Educations({ userProfileId }) {
                                 placeholder="Example: Computer Science"
                                 value={education.Field}
                                 onChange={handleChange}
+                                className={errors.Field ? "input-error" : ""}
                             />
+
+                            {errors.Field && (
+                                <p className="error-message">{errors.Field}</p>
+                            )}
                         </div>
 
 
@@ -235,25 +353,22 @@ export function Educations({ userProfileId }) {
 
                                 <InputLabel>Month</InputLabel>
                                 <Select
-
-
                                     name="startMonth"
                                     value={education.startMonth}
                                     label="Month"
                                     onChange={handleChange}
+                                    error={Boolean(errors.startMonth)}
                                 >
-                                    <MenuItem>
-                                        <em>Month</em>
-                                    </MenuItem>
-                                    {months.map((month) => {
-                                        return (
-                                            <MenuItem key={month} value={month}>{month}</MenuItem>
-                                        );
-                                    })}
-
-
-
+                                    {months.map((month) => (
+                                        <MenuItem key={month} value={month}>
+                                            {month}
+                                        </MenuItem>
+                                    ))}
                                 </Select>
+
+                                {errors.startMonth && (
+                                    <p className="error-message">{errors.startMonth}</p>
+                                )}
                             </div>
 
 
@@ -264,18 +379,18 @@ export function Educations({ userProfileId }) {
                                     value={education.startYear}
                                     label="Year"
                                     onChange={handleChange}
-                                ><MenuItem>
-                                        <em>Year</em>
-                                    </MenuItem>
-                                    {
-                                        years.map((year) => {
-
-                                            return <MenuItem key={year} value={year}>{year}</MenuItem>
-
-
-                                        })
-                                    }
+                                    error={Boolean(errors.startYear)}
+                                >
+                                    {years.map((year) => (
+                                        <MenuItem key={year} value={year}>
+                                            {year}
+                                        </MenuItem>
+                                    ))}
                                 </Select>
+
+                                {errors.startYear && (
+                                    <p className="error-message">{errors.startYear}</p>
+                                )}
 
                             </div>
 
@@ -290,23 +405,22 @@ export function Educations({ userProfileId }) {
                                 <InputLabel >Month</InputLabel>
 
                                 <Select
-
                                     name="endMonth"
                                     value={education.endMonth}
                                     label="Month"
                                     onChange={handleChange}
+                                    error={Boolean(errors.endMonth)}
                                 >
-                                    <MenuItem>
-                                        <em>Month</em>
-                                    </MenuItem>
-                                    {months.map((month) => {
-                                        return (
-                                            <MenuItem key={month} value={month}>{month}</MenuItem>
-                                        );
-                                    })}
-
-
+                                    {months.map((month) => (
+                                        <MenuItem key={month} value={month}>
+                                            {month}
+                                        </MenuItem>
+                                    ))}
                                 </Select>
+
+                                {errors.endMonth && (
+                                    <p className="error-message">{errors.endMonth}</p>
+                                )}
                             </div>
 
 
@@ -317,17 +431,18 @@ export function Educations({ userProfileId }) {
                                     value={education.endYear}
                                     label="Year"
                                     onChange={handleChange}
+                                    error={Boolean(errors.endYear)}
                                 >
-                                    <MenuItem>
-                                        <em>Year</em>
-                                    </MenuItem>
-                                    {
-                                        years.map((year) => {
-                                            return <MenuItem key={year} value={year}>{year}</MenuItem>
-                                        })
-                                    }
-
+                                    {years.map((year) => (
+                                        <MenuItem key={year} value={year}>
+                                            {year}
+                                        </MenuItem>
+                                    ))}
                                 </Select>
+
+                                {errors.endYear && (
+                                    <p className="error-message">{errors.endYear}</p>
+                                )}
                             </div>
 
                         </div>
@@ -347,6 +462,8 @@ export function Educations({ userProfileId }) {
                                 placeholder="Example: 8.5 CGPA"
                                 value={education.Grade}
                                 onChange={handleChange}
+                                required
+
                             />
                         </div>
 
@@ -364,6 +481,8 @@ export function Educations({ userProfileId }) {
                                 value={education.Activity}
                                 onChange={handleChange}
                                 rows="4"
+
+
                             />
                         </div>
 
@@ -387,14 +506,19 @@ export function Educations({ userProfileId }) {
                         Cancel
                     </Button>
 
-                    <Button
-                        type="submit"
-                        form="education-form"
-                        variant="contained"
-                        onClick={handleSubmit}
-                    >
-                        Save Education
-                    </Button>
+                    {(loader) ? <button class="btn btn-primary" type="button" disabled>
+                        <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+                        Submiting...
+                    </button> :
+                        <Button
+                            type="submit"
+                            form="education-form"
+                            variant="contained"
+                            onClick={handleSubmit}
+                        >
+                            Save
+                        </Button>
+                    }
 
                 </DialogActions>
 

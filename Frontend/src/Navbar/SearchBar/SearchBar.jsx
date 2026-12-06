@@ -1,31 +1,40 @@
 import { useState } from "react";
 import "../../Styles/SearchBar/SearchBar.css";
 import { useNavigate } from "react-router-dom";
+import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
 
 
 export function SearchBar() {
     const [searchText, setSearchText] = useState("");
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
     const [users, setUsers] = useState(null);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     const handleOnChange = async (e) => {
-        setSearchText(e.target.value);
-        if (searchText === "") return;
-        const res = await fetch("http://localhost:8080/Search/User", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            credentials: "include",
-            body: JSON.stringify({
-                SearchText: searchText
-            })
+        try {
+            setLoading(true);
+            setSearchText(e.target.value);
+            if (searchText === "") return;
+            const res = await fetch("http://localhost:8080/Search/User", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                credentials: "include",
+                body: JSON.stringify({
+                    SearchText: searchText
+                })
 
+            });
+            const Data = await res.json();
+            setUsers(Data.userData);
 
-        });
-        const Data = await res.json();
-        setUsers(Data.userData);
+        } catch (err) {
+            console.log(err);
+        } finally {
+            setLoading(false);
+        }
 
     }
     // VisitUser Profile
@@ -38,6 +47,10 @@ export function SearchBar() {
         });
 
     }
+
+
+
+
 
     return (
         <div className="search-page">
@@ -53,8 +66,9 @@ export function SearchBar() {
                 />
             </div>
 
+
             {/* Users */}
-            {users && users.length > 0 ? (
+            {users && users.length > 0 && !loading ? (
 
                 <div className="search-users">
 
@@ -96,7 +110,13 @@ export function SearchBar() {
 
                 searchText.length > 0 && (
                     <div className="search-not-found">
-                        Users Not Found
+                        {(searchText.length > 1 && !loading) ?
+                            <div>Users not found!</div> :
+                            <div><UserConversationsSkeleton />
+                                <UserConversationsSkeleton />
+                                <UserConversationsSkeleton />
+                            </div>
+                        }
                     </div>
                 )
 

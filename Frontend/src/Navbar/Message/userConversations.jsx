@@ -1,14 +1,16 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../Styles/Messages/userConversations.css";
-
+import { UserConversationsSkeleton } from "./UserConversationsSkeleton";
 export function UserConversations() {
     const [userConversations, setUserConversations] = useState(null);
     const [loginUserProfileId, setLoginUserProfileId] = useState(null);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     const usersConversations = async () => {
         try {
+            setLoading(true);
             const res = await fetch("http://localhost:8080/messages/showUsersConversations", {
                 method: "POST",
                 headers: {
@@ -24,6 +26,8 @@ export function UserConversations() {
 
         } catch (err) {
             console.log(err);
+        } finally {
+            setLoading(false);
         }
 
     }
@@ -35,8 +39,8 @@ export function UserConversations() {
 
     // userchats functions
     const userChats = async (userProfileId, username, profileImage, headline, currentProfileId) => {
-        console.log("hello i am useMessge");
-        console.log(profileImage, headline, userProfileId, username);
+
+
         navigate("/usersChats", {
             state: {
                 userProfileId: userProfileId,
@@ -50,7 +54,20 @@ export function UserConversations() {
 
     }
 
-
+    if (loading) {
+        return <div className="conversations-panel">
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+            <UserConversationsSkeleton />
+        </div>;
+    }
     return (
         <div className="conversations-panel">
             <div className="conversations-header">
