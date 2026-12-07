@@ -19,9 +19,9 @@ module.exports.createPost = upload.fields([
     async (req, res) => {
         try {
 
-            console.log("Caption:", req.body.caption);
-            console.log("Files:", req.files);
-            console.log("userProfileId", req.body.userProfileId);
+            // console.log("Caption:", req.body.caption);
+            // console.log("Files:", req.files);
+            // console.log("userProfileId", req.body.userProfileId);
             const userProfileId = req.body.userProfileId;
             const media = [];
             //Images
@@ -82,8 +82,8 @@ module.exports.createPost = upload.fields([
 module.exports.showPostData = async (req, res, next) => {
     try {
         const { userProfileId } = req.body;
-        console.log(userProfileId);
-        console.log("yes it is ");
+
+
         const userData = await userProfile.findById(userProfileId).populate(['posts']);
 
 

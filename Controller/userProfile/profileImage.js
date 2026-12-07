@@ -31,8 +31,8 @@ module.exports.addProfileImage = upload.fields([
 ]),
     async (req, res, next) => {
         try {
-            console.log("selectedFile", req.files.selectedFile[0].path);
-            console.log(req.body.userProfileId);
+            // console.log("selectedFile", req.files.selectedFile[0].path);
+            // console.log(req.body.userProfileId);
             const url = req.files.selectedFile[0].path;
             const filename = req.files.selectedFile[0].filename;
             const userProfileId = req.body.userProfileId;

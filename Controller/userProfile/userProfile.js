@@ -106,7 +106,7 @@ module.exports.editUserEducation = async (req, res, next) => {
     try {
         const { Education_id, Education } = req.body;
         const educationData = await Educations.findOneAndUpdate({ _id: Education_id }, { ...Education });
-        console.log(educationData);
+
         return res.status(200).json({
             success: true,
             Data: educationData
