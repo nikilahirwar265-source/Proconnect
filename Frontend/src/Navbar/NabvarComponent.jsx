@@ -78,9 +78,10 @@ export function NabvarComponent() {
                 const data = await response.json();
 
                 if (data.loggedIn) {
-                    console.log("hello Every");
+
                     setUser(data.user);
                     navigate("/home");
+                    setUser(data.user);
 
 
                 }
@@ -184,9 +185,7 @@ export function NabvarComponent() {
                             <span className="navbar-icon"><AccountCircleIcon /></span>
                             <span className="navbar-label">Profile</span>
                         </NavLink>
-                        <div>
-                            <button onClick={logOut}>logout</button>
-                        </div>
+
                     </div>
 
 

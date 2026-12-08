@@ -24,34 +24,34 @@ app.use(express.json());
 
 
 
-main().then((data) => {
-    console.log("connected Successfully");
-}).catch((err) => {
-    console.log("connections failed");
-});
-
-async function main() {
-    await mongoose.connect('mongodb://127.0.0.1:27017/Linkedin');
-
-}
-
-// require('dotenv').config();
-
-
-
-// const MONGO_URL_ATLAS = process.env.ATLASDB_URL;
-
-// main()
-//     .then(() => {
-//         console.log("MongoDB Connected");
-//     })
-//     .catch((err) => {
-//         console.log(err);
-//     });
+// main().then((data) => {
+//     console.log("connected Successfully");
+// }).catch((err) => {
+//     console.log("connections failed");
+// });
 
 // async function main() {
-//     await mongoose.connect(MONGO_URL_ATLAS);
+//     await mongoose.connect('mongodb://127.0.0.1:27017/Linkedin');
+
 // }
+
+require('dotenv').config();
+
+
+
+const MONGO_URL_ATLAS = process.env.ATLASDB_URL;
+
+main()
+    .then(() => {
+        console.log("MongoDB Connected");
+    })
+    .catch((err) => {
+        console.log(err);
+    });
+
+async function main() {
+    await mongoose.connect(MONGO_URL_ATLAS);
+}
 
 
 const { v4: uuidv4 } = require("uuid");

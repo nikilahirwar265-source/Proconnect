@@ -34,7 +34,7 @@ const userProfileSchema = new Schema({
     },
     About: {
         type: String,
-        required: true,
+
     },
     headline: {
         type: String,

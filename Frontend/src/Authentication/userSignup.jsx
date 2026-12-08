@@ -6,14 +6,31 @@ import { Link } from "react-router-dom";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import { useLocation } from "react-router-dom";
 import "../Styles/Authentication/userSignup.css";
+import Snackbar from "@mui/material/Snackbar";
+import Alert from "@mui/material/Alert";
 
 export function UserSignupForm() {
     const [userName, setUserName] = useState("");
     const [password, setPassword] = useState("");
+    const [status, setStatus] = useState({ severity: "", text: "" });
+    const [spinner, setSpinner] = useState(false);
+    const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const [showPassword, setShowPassword] = useState(false);
     const location = useLocation();
     const { Email } = location.state || {};
+
+    const handleClick = (message) => {
+        setStatus({ ...status, severity: "warning", text: message });
+        setOpen(true);
+
+
+
+    };
+    const handleClose = (event, reason) => {
+        if (reason === "clickaway") return;
+        setOpen(false);
+    };
 
 
     const handleSubmit = async (e) => {
@@ -22,6 +39,7 @@ export function UserSignupForm() {
         console.log(password);
         try {
             e.preventDefault();
+            setSpinner(true);
 
             const res = await fetch("http://localhost:8080/auth/userSignup",
                 {
@@ -40,8 +58,9 @@ export function UserSignupForm() {
             );
             const data = await res.json();
 
+            setSpinner(false);
             if (data.success) {
-                navigate("/profile", {
+                navigate("/Nabvar", {
                     state: {
                         userId: data.user._id,
                         Email: Email,
@@ -51,14 +70,42 @@ export function UserSignupForm() {
                 });
 
             }
+            if (!data.success) {
+                console.log(data.message);
+                handleClick(data.message);
+            }
+
 
 
         } catch (err) {
             console.log(err);
+            setSpinner(false);
+
         }
     }
     return (
         <div className="create-account-page">
+            {(open) ? <div>
+                <Snackbar
+                    open={open}
+                    autoHideDuration={3000}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                        vertical: "top",
+                        horizontal: "right"
+                    }}
+                >
+                    <Alert
+                        onClose={handleClose}
+                        severity={status.severity}
+                        variant="filled"
+                        sx={{ width: "100%" }}
+                    >
+                        {status.text}
+                    </Alert>
+                </Snackbar>
+            </div> : null
+            }
             <div className="create-account-card">
 
                 <div className="create-account-icon">
@@ -111,10 +158,15 @@ export function UserSignupForm() {
                     <p className="password-hint">
                         Password must contain at least 8 characters.
                     </p>
-
-                    <button type="submit" className="create-account-btn">
-                        Submit
-                    </button>
+                    {(spinner) ?
+                        <button class="btn btn-primary" type="button" disabled>
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                            Submiting...
+                        </button> :
+                        <button type="submit" className="create-account-btn">
+                            Submit
+                        </button>
+                    }
                 </form>
 
                 <div className="account-login-link">
