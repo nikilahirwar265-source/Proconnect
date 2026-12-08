@@ -1,4 +1,6 @@
 
+// serve data from .env file
+require('dotenv').config();
 const express = require('express');
 const http = require("http");
 const { Server } = require("socket.io");
@@ -26,6 +28,7 @@ app.use(cors({
     credentials: true
 }));
 
+
 app.use(express.json());
 
 
@@ -41,8 +44,7 @@ app.use(express.json());
 
 // }
 
-// serve data from .env file
-require('dotenv').config();
+
 
 
 
