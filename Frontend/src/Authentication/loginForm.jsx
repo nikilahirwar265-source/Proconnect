@@ -8,6 +8,7 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
+import { apiFetch } from "../api";
 
 export function LoginForm() {
     const [username, setUsername] = useState("");
@@ -27,7 +28,7 @@ export function LoginForm() {
             event.preventDefault();
             console.log(username);
             console.log(password);
-            const response = await fetch("http://localhost:8080/auth/login", {
+            const response = await apiFetch("/auth/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

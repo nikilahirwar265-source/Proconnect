@@ -8,6 +8,7 @@ import { useLocation } from "react-router-dom";
 import "../Styles/Authentication/userSignup.css";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
+import { apiFetch } from "../api";
 
 export function UserSignupForm() {
     const [userName, setUserName] = useState("");
@@ -41,7 +42,7 @@ export function UserSignupForm() {
             e.preventDefault();
             setSpinner(true);
 
-            const res = await fetch("http://localhost:8080/auth/userSignup",
+            const res = await apiFetch("/auth/userSignup",
                 {
                     method: "POST",
                     headers: {

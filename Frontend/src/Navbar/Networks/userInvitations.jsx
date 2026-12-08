@@ -4,6 +4,7 @@ import { IgnoreInvitationButton } from "./ignoreInvitationsButton";
 import { VisitUserProfile } from "./visitUserProfile";
 import CloseIcon from '@mui/icons-material/Close';
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../../api";
 
 
 export function UserInvitations() {
@@ -17,7 +18,7 @@ export function UserInvitations() {
     const userData = async () => {
         try {
             console.log("userData is work");
-            const res = await fetch("http://localhost:8080/Networks/userInvitations/", {
+            const res = await apiFetch("/Networks/userInvitations/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -41,7 +42,7 @@ export function UserInvitations() {
     // ignore user function
     const ignoreInvitations = async (userId) => {
         try {
-            const res = await fetch("http://localhost:8080/Networks/userInvitations/Ignore", {
+            const res = await apiFetch("/Networks/userInvitations/Ignore", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json",
@@ -66,7 +67,7 @@ export function UserInvitations() {
             console.log(senderId);
             console.log(userId)
             console.log("accept functions");
-            const res = await fetch("http://localhost:8080/Networks/followBack", {
+            const res = await apiFetch("/Networks/followBack", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -87,7 +88,7 @@ export function UserInvitations() {
     }
 
     const goToUserProfile = async (userProfileId, username) => {
-        console.log("hi i am goToUserProfile");
+
         console.log(userProfileId, username);
 
         navigate("/visitUserProfile", {

@@ -15,6 +15,7 @@ import Select from '@mui/material/Select';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
+import { apiFetch } from "../../api";
 
 export function Educations({ userProfileId }) {
     const [open, setOpen] = useState(false);
@@ -43,7 +44,7 @@ export function Educations({ userProfileId }) {
         console.log("getEducation was called");
         if (!userProfileId) return;
         try {
-            const res = await fetch("http://localhost:8080/userProfile/showEducations", {
+            const res = await apiFetch("/userProfile/showEducations", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -99,7 +100,7 @@ export function Educations({ userProfileId }) {
             }
             setLoader(true);
 
-            const res = await fetch("http://localhost:8080/userProfile/Educations", {
+            const res = await apiFetch("/userProfile/Educations", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

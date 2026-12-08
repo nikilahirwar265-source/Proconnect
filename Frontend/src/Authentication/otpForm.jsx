@@ -10,6 +10,7 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import RefreshIcon from "@mui/icons-material/Refresh";
 
 import { Stack, Alert } from "@mui/material";
+import { apiFetch } from "../api";
 
 
 export function OtpForm() {
@@ -44,7 +45,7 @@ export function OtpForm() {
     async function reSendOtp() {
         setTimeLeft(1 * 60);
         try {
-            const res = await fetch("http://localhost:8080/auth/signup",
+            const res = await apiFetch("/auth/signup",
                 {
                     method: "POST",
                     headers: {
@@ -91,7 +92,7 @@ export function OtpForm() {
             e.preventDefault();
             const enteredOtp = otp.join("");
 
-            const res = await fetch("http://localhost:8080/auth/getOtp",
+            const res = await apiFetch("/auth/getOtp",
                 {
                     method: "POST",
                     headers: {

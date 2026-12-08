@@ -7,6 +7,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { LikeButton } from "../HomePage/likeButton";
 import { PostComment } from "../HomePage/PostComment";
 import { ShowComments } from "../HomePage/showComments";
+import { apiFetch } from "../../api";
 import "../../Styles/HomePage/HomePage.css"
 export function Post({ userProfileId }) {
     const [posts, setPosts] = useState([]);
@@ -19,7 +20,7 @@ export function Post({ userProfileId }) {
     const getPosData = async () => {
         try {
             if (!userProfileId) return;
-            const res = await fetch("http://localhost:8080/userPost/showPost", {
+            const res = await apiFetch("/userPost/showPost", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

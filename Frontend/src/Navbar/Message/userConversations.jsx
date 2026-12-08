@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../../Styles/Messages/userConversations.css";
 import { UserConversationsSkeleton } from "./UserConversationsSkeleton";
+import { apiFetch } from "../../api";
 export function UserConversations() {
     const [userConversations, setUserConversations] = useState(null);
     const [loginUserProfileId, setLoginUserProfileId] = useState(null);
@@ -11,7 +12,7 @@ export function UserConversations() {
     const usersConversations = async () => {
         try {
             setLoading(true);
-            const res = await fetch("http://localhost:8080/messages/showUsersConversations", {
+            const res = await apiFetch("/messages/showUsersConversations", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

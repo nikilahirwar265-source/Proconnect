@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import { apiFetch } from "../../api";
 
 export function LikeButton({ Post, currentProfileId }) {
     const [userPost, setUserPost] = useState(null);
@@ -15,7 +16,7 @@ export function LikeButton({ Post, currentProfileId }) {
     const Like = async (currentProfileId, PostId) => {
         try {
 
-            const res = await fetch("http://localhost:8080/HomePage/likePost", {
+            const res = await apiFetch("/HomePage/likePost", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -39,7 +40,7 @@ export function LikeButton({ Post, currentProfileId }) {
     const UnLike = async (currentProfileId, PostId) => {
         try {
 
-            const res = await fetch("http://localhost:8080/HomePage/UnlikePost", {
+            const res = await apiFetch("/HomePage/UnlikePost", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

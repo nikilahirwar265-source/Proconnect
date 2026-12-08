@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { apiFetch } from "../../api";
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
@@ -37,7 +38,7 @@ export function ShowSkills({ userProfileId }) {
     };
     const showUserSkills = async () => {
         try {
-            const res = await fetch("http://localhost:8080/userProfile/showUserSkills", {
+            const res = await apiFetch("/userProfile/showUserSkills", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -65,7 +66,7 @@ export function ShowSkills({ userProfileId }) {
             event.preventDefault();
 
             if (!skillInput.trim()) return;
-            const res = await fetch("http://localhost:8080/userProfile/addSkills", {
+            const res = await apiFetch("/userProfile/addSkills", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

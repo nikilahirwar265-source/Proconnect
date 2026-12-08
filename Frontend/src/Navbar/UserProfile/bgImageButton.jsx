@@ -14,6 +14,7 @@ import Alert from '@mui/material/Alert';
 import Stack from '@mui/material/Stack';
 import { SnackbarProvider, useSnackbar } from 'notistack';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
+import { apiFetch } from "../../api";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     "& .MuiDialog-paper": {
@@ -58,7 +59,7 @@ export function BackgroundImage({ userProfileId, userProfileUrl }) {
     const updatatedData = async (req, res, next) => {
         try {
             if (!userProfileId) return;
-            const res = await fetch("http://localhost:8080/profileImage/backgroundImage", {
+            const res = await apiFetch("/profileImage/backgroundImage", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -157,7 +158,7 @@ export function BackgroundImage({ userProfileId, userProfileUrl }) {
             formData.append("selectedFile", selectedFile);
             setIsLoader(true);
             // API upload can be implemented here.
-            const response = await fetch("http://localhost:8080/profileImage/addBackgroundImage", {
+            const response = await apiFetch("/profileImage/addBackgroundImage", {
                 method: "POST",
                 body: formData,
                 credentials: "include"
@@ -183,9 +184,6 @@ export function BackgroundImage({ userProfileId, userProfileUrl }) {
 
     return (
         <>
-
-
-
             <img
                 src={userProfileUrl || defaultImage}
                 alt="Profile background"

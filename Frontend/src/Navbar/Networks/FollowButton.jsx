@@ -4,6 +4,7 @@ import Alert from "@mui/material/Alert";
 import Button from '@mui/material/Button';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import "../../Styles/FollowersAndFollowing/FollowandFollowingButton.css";
+import { apiFetch } from "../../api";
 
 
 export function FollowButton({ targetProfileId, userName }) {
@@ -26,7 +27,7 @@ export function FollowButton({ targetProfileId, userName }) {
 
     const follow = async (req, res, next) => {
         try {
-            const res = await fetch("http://localhost:8080/Networks/follow", {
+            const res = await apiFetch("/Networks/follow", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -11,6 +11,8 @@ import PeopleIcon from '@mui/icons-material/People';
 import AddIcon from '@mui/icons-material/Add';
 import ForumOutlinedIcon from '@mui/icons-material/ForumOutlined';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import { apiFetch } from "../api";
+
 
 
 
@@ -49,7 +51,7 @@ export function NabvarComponent() {
     // logout Api
     const logOut = async (req, res) => {
         try {
-            const res = await fetch("http://localhost:8080/auth/logout", {
+            const res = await apiFetch("/auth/logout", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -71,7 +73,7 @@ export function NabvarComponent() {
     useEffect(() => {
         const checkLogin = async () => {
             try {
-                const response = await fetch("http://localhost:8080/auth/checkLogin", {
+                const response = await apiFetch("/auth/checkLogin", {
                     credentials: "include"
                 });
 
@@ -81,7 +83,7 @@ export function NabvarComponent() {
 
                     setUser(data.user);
                     navigate("/home");
-                    setUser(data.user);
+
 
 
                 }

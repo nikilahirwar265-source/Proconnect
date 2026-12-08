@@ -10,6 +10,7 @@ import { FollowButton } from "../Networks/FollowButton";
 import "../../Styles/HomePage/HomePage.css"
 import { PostComment } from "./PostComment";
 import { HomeSkeleton } from "./HomeSkeleton";
+import { apiFetch } from "../../api";
 
 export function HomePage() {
     const [usersData, setUsersData] = useState([]);
@@ -26,7 +27,7 @@ export function HomePage() {
             try {
 
                 setLoading(true);
-                const res = await fetch("http://localhost:8080/HomePage/", {
+                const res = await apiFetch("/HomePage/", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

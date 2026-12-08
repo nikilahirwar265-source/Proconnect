@@ -2,7 +2,7 @@ import { useState } from "react";
 import "../../Styles/SearchBar/SearchBar.css";
 import { useNavigate } from "react-router-dom";
 import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
-
+import { apiFetch } from "../../api";
 
 export function SearchBar() {
     const [searchText, setSearchText] = useState("");
@@ -16,7 +16,7 @@ export function SearchBar() {
             setLoading(true);
             setSearchText(e.target.value);
             if (searchText === "") return;
-            const res = await fetch("http://localhost:8080/Search/User", {
+            const res = await apiFetch("/Search/User", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

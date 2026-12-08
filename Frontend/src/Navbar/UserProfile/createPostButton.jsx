@@ -12,8 +12,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import ImageIcon from "@mui/icons-material/Image";
 import VideoLibraryIcon from "@mui/icons-material/VideoLibrary";
 import AddSharpIcon from '@mui/icons-material/AddSharp';
-
-
+import { apiFetch } from "../../api";
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
     "& .MuiDialog-paper": {
@@ -214,7 +213,7 @@ export function CreatePostButton({ userProfileId }) {
 
             console.log(formData);
 
-            const response = await fetch("http://localhost:8080/userPost/createPost", {
+            const response = await apiFetch("/userPost/createPost", {
                 method: "POST",
                 body: formData,
                 credentials: "include"

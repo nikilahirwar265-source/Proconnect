@@ -9,6 +9,7 @@ import { Link } from "react-router-dom";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
+import { apiFetch } from "../api";
 
 export function SignUp() {
     const [email, setEmail] = useState("");
@@ -49,7 +50,7 @@ export function SignUp() {
             event.preventDefault();
             setSpinner(true);
 
-            const res = await fetch("http://localhost:8080/auth/signup",
+            const res = await apiFetch("/auth/signup",
                 {
                     method: "POST",
                     headers: {

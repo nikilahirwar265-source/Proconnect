@@ -12,6 +12,7 @@ import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { ShowSkills } from "./showSkills";
 import { ProfileSkeleton } from "./ProfileSkeleton";
+import { apiFetch } from "../../api";
 
 export function UserProfile() {
     const { enqueueSnackbar } = useSnackbar();
@@ -27,7 +28,7 @@ export function UserProfile() {
         const userData = async () => {
             try {
                 console.log("userData is work");
-                const res = await fetch("http://localhost:8080/userProfile/", {
+                const res = await apiFetch("/userProfile/", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

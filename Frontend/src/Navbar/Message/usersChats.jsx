@@ -9,6 +9,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { UserChatsSkeleton } from "./userChatsSkeleton";
+import { apiFetch } from "../../api";
 
 export function UsersChats() {
     const location = useLocation();
@@ -22,7 +23,7 @@ export function UsersChats() {
     const userChatsData = async () => {
         try {
 
-            const res = await fetch("http://localhost:8080/messages/userChats", {
+            const res = await apiFetch("/messages/userChats", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -155,7 +156,7 @@ export function UsersChats() {
             event.preventDefault();
             console.log(sendMessage);
 
-            const res = await fetch("http://localhost:8080/messages/send", {
+            const res = await apiFetch("/messages/send", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -9,6 +9,8 @@ import { Nabvar } from "../Nabvar";
 import { useNavigate } from "react-router-dom";
 import { FollowButton } from "./FollowButton";
 import { ProfileSkeleton } from "../UserProfile/ProfileSkeleton";
+import { apiFetch } from "../../api";
+
 export function VisitUserProfile() {
     const [Data, setData] = useState(null);
     const [currentProfile, setCurrentProfile] = useState(null);
@@ -22,7 +24,7 @@ export function VisitUserProfile() {
         const userData = async () => {
             try {
                 setLoading(true);
-                const res = await fetch("http://localhost:8080/visitUserProfile/", {
+                const res = await apiFetch("/visitUserProfile/", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

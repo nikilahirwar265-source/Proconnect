@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import CommentOutlinedIcon from "@mui/icons-material/CommentOutlined";
 import "../../Styles/HomePage/commentSection.css"
+import { apiFetch } from "../../api";
 
 export function PostComment({ currentUser, PostId }) {
     const [showComments, setShowComments] = useState(false);
@@ -10,7 +11,7 @@ export function PostComment({ currentUser, PostId }) {
     //comment function
     const commentData = async () => {
         try {
-            const res = await fetch("http://localhost:8080/HomePage/showUserComment", {
+            const res = await apiFetch("/HomePage/showUserComment", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

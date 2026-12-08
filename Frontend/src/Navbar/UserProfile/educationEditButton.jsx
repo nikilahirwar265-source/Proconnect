@@ -13,6 +13,7 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
 import EditSharpIcon from '@mui/icons-material/EditSharp';
+import { apiFetch } from "../../api";
 
 export function EducationsEditButton({ EducationData }) {
     const [open, setOpen] = useState(false);
@@ -70,7 +71,7 @@ export function EducationsEditButton({ EducationData }) {
             }
             console.log(education);
             setLoader(true);
-            const res = await fetch("http://localhost:8080/userProfile/Educations/Edit", {
+            const res = await apiFetch("/userProfile/Educations/Edit", {
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"

@@ -7,6 +7,7 @@ import { VisitUserProfile } from "../Networks/visitUserProfile";
 import EmojiPicker from "emoji-picker-react";
 import InsertEmoticonIcon from "@mui/icons-material/InsertEmoticon";
 import { useNavigate } from "react-router-dom";
+import { apiFetch } from "../../api";
 
 export function ShowComments({ currentUser, PostId }) {
     const [text, setText] = useState("");
@@ -30,7 +31,7 @@ export function ShowComments({ currentUser, PostId }) {
             setSubmitting(true);
             // write your api 
 
-            const res = await fetch("http://localhost:8080/HomePage/addComment", {
+            const res = await apiFetch("/HomePage/addComment", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -55,7 +56,7 @@ export function ShowComments({ currentUser, PostId }) {
 
     const commentData = async () => {
         try {
-            const res = await fetch("http://localhost:8080/HomePage/showUserComment", {
+            const res = await apiFetch("/HomePage/showUserComment", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

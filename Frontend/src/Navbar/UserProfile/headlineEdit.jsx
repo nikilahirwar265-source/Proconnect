@@ -8,6 +8,7 @@ import Paper from "@mui/material/Paper";
 import TextField from "@mui/material/TextField";
 import Draggable from "react-draggable";
 import EditSharpIcon from '@mui/icons-material/EditSharp';
+import { apiFetch } from "../../api";
 
 function PaperComponent(props) {
     const nodeRef = React.useRef(null);

@@ -10,7 +10,7 @@ import Stack from '@mui/material/Stack';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import { UserProfileCardSkeleton } from "./UserProfileCardSkeleton";
 import Box from "@mui/material/Box";
-
+import { apiFetch } from "../../api";
 
 
 export function Networks() {
@@ -24,7 +24,7 @@ export function Networks() {
         const userData = async () => {
             try {
                 setLoading(true);
-                const res = await fetch("http://localhost:8080/Networks/", {
+                const res = await apiFetch("/Networks/", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",

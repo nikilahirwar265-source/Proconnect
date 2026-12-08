@@ -12,6 +12,7 @@ import TextField from "@mui/material/TextField";
 import Draggable from "react-draggable";
 import EditSharpIcon from '@mui/icons-material/EditSharp';
 import AddSharpIcon from '@mui/icons-material/AddSharp';
+import { apiFetch } from "../../api";
 
 function PaperComponent(props) {
     const nodeRef = React.useRef(null);
@@ -56,7 +57,7 @@ export function UserAbout({ About, userProfileId }) {
         try {
             console.log("Updated Headline:");
             // Yahan backend API call kar sakte hain
-            const res = await fetch("http://localhost:8080/userProfile/About", {
+            const res = await apiFetch("/userProfile/About", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

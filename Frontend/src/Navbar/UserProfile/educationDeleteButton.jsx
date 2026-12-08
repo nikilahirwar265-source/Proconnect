@@ -7,6 +7,7 @@ import DialogContentText from '@mui/material/DialogContentText';
 import DialogTitle from '@mui/material/DialogTitle';
 import Slide from '@mui/material/Slide';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { apiFetch } from "../../api";
 
 
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -30,7 +31,7 @@ export function EducationDeleteButton({ userProfileId, EducationId }) {
             console.log("Item deleted");
             setOpen(false);
 
-            const res = await fetch("http://localhost:8080/userProfile/deleteEducation", {
+            const res = await apiFetch("/userProfile/deleteEducation", {
                 method: "DELETE",
                 headers: {
                     "Content-Type": "application/json"

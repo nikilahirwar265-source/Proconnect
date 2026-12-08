@@ -5,7 +5,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 import "../../Styles/Nabvar/Nabvar.css";
 import { UserConversationsSkeleton } from "../Message/UserConversationsSkeleton";
-
+import { apiFetch } from "../../api";
 
 export function SearchDrawer() {
     const [showDrawer, setShowDrawer] = useState(false);
@@ -19,7 +19,7 @@ export function SearchDrawer() {
             setLoading(true);
             setSearchText(e.target.value);
             if (searchText === "") return;
-            const res = await fetch("http://localhost:8080/Search/User", {
+            const res = await apiFetch("/Search/User", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
