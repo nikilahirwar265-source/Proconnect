@@ -1,7 +1,10 @@
 const { initializeApp, cert } = require("firebase-admin/app");
 const { getMessaging } = require("firebase-admin/messaging");
+require('dotenv').config();
 
-const serviceAccount = require("../config/serviceAccountKey.json");
+const serviceAccount = JSON.parse(
+    process.env.FIREBASE_SERVICE_ACCOUNT
+);
 
 const app = initializeApp({
     credential: cert(serviceAccount)
