@@ -1,4 +1,10 @@
 {
+  "engines": {
+    "node": "v24.13.1"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
     "cloudinary": "^2.11.0",
     "connect-mongo": "^6.0.0",

@@ -60,7 +60,7 @@ export function UserSignupForm() {
 
             setSpinner(false);
             if (data.success) {
-                navigate("/Nabvar", {
+                navigate("/profile", {
                     state: {
                         userId: data.user._id,
                         Email: Email,

@@ -10,13 +10,19 @@ const firebaseAdmin = require("./utils/firebaseAdmin.js");
 
 // Express app ke liye HTTP server banata hai.
 const server = http.createServer(app);
-const port = 8080;
+const PORT = process.env.PORT || 8080;
+
 const mongoose = require('mongoose');
 
 const cors = require('cors');
 // Adds headers: Access-Control-Allow-Origin: *
+const allowedOrigins = [
+    "http://localhost:5173",
+    process.env.FRONTEND_URL
+].filter(Boolean);
+
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
 }));
 
@@ -35,6 +41,7 @@ app.use(express.json());
 
 // }
 
+// serve data from .env file
 require('dotenv').config();
 
 
@@ -57,27 +64,26 @@ async function main() {
 const { v4: uuidv4 } = require("uuid");
 const methodOverride = require('method-override');
 
-// serve data from .env file
-require('dotenv').config();
+
 
 // fetch the Models
 const user = require('./models/User.js');
 
-const path = require('path');
+// const path = require('path');
 
-app.use(express.static('public'));
-const ejs = require('ejs');
+// app.use(express.static('public'));
+// const ejs = require('ejs');
 
-const engine = require('ejs-mate');
+// const engine = require('ejs-mate');
 
-// use ejs-locals for all ejs templates:
-app.engine('ejs', engine);
-app.set('view engine', 'ejs'); // so you can render('index')
+// // use ejs-locals for all ejs templates:
+// app.engine('ejs', engine);
+// app.set('view engine', 'ejs'); // so you can render('index')
 
-app.set('views', [
-    path.join(__dirname, "views/Users"),
-    path.join(__dirname, "views/Authentication")
-]);
+// app.set('views', [
+//     path.join(__dirname, "views/Users"),
+//     path.join(__dirname, "views/Authentication")
+// ]);
 
 // read the url encoded data
 app.use(express.urlencoded({ extended: true }));
@@ -95,7 +101,7 @@ const passportLocalMongoose = require('passport-local-mongoose');
 const { createWebCryptoAdapter } = require('connect-mongo');
 
 const store = MongoStore.create({
-    mongoUrl: "mongodb://127.0.0.1:27017/linkedin",
+    mongoUrl: process.env.ATLASDB_URL,
     cryptoAdapter: createWebCryptoAdapter({
         secret: process.env.SESSION_SECRET,
     }),
@@ -109,12 +115,15 @@ const sessionMiddleware = session({
     resave: false,
     saveUninitialized: false,
     cookie: {
-        maxAge: 10 * 24 * 60 * 60 * 1000
+        maxAge: 10 * 24 * 60 * 60 * 1000,
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
     }
 });
 
-app.use(sessionMiddleware);
 
+app.set("trust proxy", 1);
 app.use(sessionMiddleware);
 app.use(passport.initialize());
 app.use(passport.session());
@@ -178,7 +187,7 @@ app.use((err, req, res, next) => {
 });
 
 
-server.listen(port, () => {
-    console.log("ther server is running 8080");
+server.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server running on port ${PORT}`);
 });
 

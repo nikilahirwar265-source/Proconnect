@@ -49,7 +49,7 @@ export function LoginForm() {
 
             if (data.success) {
 
-                navigate("/Nabvar");
+                navigate("/profile");
 
             }
 

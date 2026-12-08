@@ -1,14 +1,21 @@
 
+
 const { Server } = require("socket.io");
-const userProfile = require('../models/userProfile');
+const userProfile = require("../models/userProfile");
 const { findById } = require("../models/post");
 
 let io;
 
 function initializeSocket(server, sessionMiddleware, passport) {
+
+    const allowedOrigins = [
+        "http://localhost:5173",
+        process.env.FRONTEND_URL
+    ].filter(Boolean);
+
     io = new Server(server, {
         cors: {
-            origin: "http://localhost:5173",
+            origin: allowedOrigins,
             credentials: true
         }
     });
@@ -17,30 +24,40 @@ function initializeSocket(server, sessionMiddleware, passport) {
         middleware(socket.request, {}, next);
     };
 
-    // Existing session aur Passport middleware reuse karein
     io.use(wrap(sessionMiddleware));
     io.use(wrap(passport.initialize()));
     io.use(wrap(passport.session()));
 
-    // Authentication check
     io.use(async (socket, next) => {
-        const req = socket.request;
+        try {
+            const req = socket.request;
 
-        if (
-            typeof req.isAuthenticated !== "function" ||
-            !req.isAuthenticated()
-        ) {
-            return next(new Error("Unauthorized"));
+            if (
+                typeof req.isAuthenticated !== "function" ||
+                !req.isAuthenticated()
+            ) {
+                return next(new Error("Unauthorized"));
+            }
+
+            const profile = await userProfile.findOne({
+                profileOwner: req.user._id
+            });
+
+            if (!profile) {
+                return next(new Error("User profile not found"));
+            }
+
+            socket.userId = profile._id.toString();
+            next();
+
+        } catch (error) {
+            console.error("Socket authentication error:", error);
+            next(new Error("Socket authentication failed"));
         }
-        const userProfileId = await userProfile.findOne({ profileOwner: req.user._id });
-
-        socket.userId = userProfileId._id.toString();
-        next();
     });
 
     io.on("connection", (socket) => {
         console.log("Authenticated user:", socket.userId);
-        console.log("conected socket.io");
 
         socket.join(`user:${socket.userId}`);
 
@@ -61,3 +78,4 @@ function getIO() {
 }
 
 module.exports = { initializeSocket, getIO };
+
