@@ -185,7 +185,9 @@ export function NabvarComponent() {
                             <span className="navbar-icon"><AccountCircleIcon /></span>
                             <span className="navbar-label">Profile</span>
                         </NavLink>
-
+                        {/* <div>
+                            <button onClick={logOut}>logout</button>
+                        </div> */}
                     </div>
 
 
