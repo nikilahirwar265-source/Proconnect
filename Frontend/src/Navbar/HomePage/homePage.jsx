@@ -4,7 +4,7 @@ import CommentOutlinedIcon from "@mui/icons-material/CommentOutlined";
 import "../../Styles/FollowersAndFollowing/FollowandFollowingButton.css";
 import { LikeButton } from "./likeButton";
 
-import { ShowComments } from "./showComments";
+import { ShowComments } from "./ShowComments.jsx";
 import CommentIcon from '@mui/icons-material/Comment';
 import { useNavigate } from "react-router-dom";
 import { FollowButton } from "../Networks/FollowButton";

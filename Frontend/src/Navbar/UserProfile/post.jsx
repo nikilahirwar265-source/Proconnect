@@ -6,7 +6,7 @@ import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { LikeButton } from "../HomePage/likeButton";
 import { PostComment } from "../HomePage/PostComment";
-import { ShowComments } from "../HomePage/showComments";
+import { ShowComments } from "../HomePage/ShowComments.jsx";
 import { apiFetch } from "../../api";
 import "../../Styles/HomePage/HomePage.css"
 export function Post({ userProfileId }) {
