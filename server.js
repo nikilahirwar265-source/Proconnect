@@ -69,21 +69,6 @@ const methodOverride = require('method-override');
 // fetch the Models
 const user = require('./models/User.js');
 
-// const path = require('path');
-
-// app.use(express.static('public'));
-// const ejs = require('ejs');
-
-// const engine = require('ejs-mate');
-
-// // use ejs-locals for all ejs templates:
-// app.engine('ejs', engine);
-// app.set('view engine', 'ejs'); // so you can render('index')
-
-// app.set('views', [
-//     path.join(__dirname, "views/Users"),
-//     path.join(__dirname, "views/Authentication")
-// ]);
 
 // read the url encoded data
 app.use(express.urlencoded({ extended: true }));
